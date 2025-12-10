@@ -1,575 +1,68 @@
-
 import 'package:flutter/material.dart';
+
 void main() {
-  runApp(
-    MaterialApp(
-      home: const SingleChild(),
-      debugShowCheckedModeBanner: false,
-    ),
-  );
+  runApp(TodoApp());
 }
-class SingleChild extends StatelessWidget {
-  const SingleChild({super.key});
+
+class TodoApp extends StatefulWidget {
+  @override
+  _TodoAppState createState() => _TodoAppState();
+}
+
+class _TodoAppState extends State<TodoApp> {
+  final List<String> _todos = [];
+
+  void _addTodoItem(String task) {
+    if (task.trim().isNotEmpty) {
+      setState(() {
+        _todos.add(task.trim());
+      });
+    }
+  }
+
+  void _removeTodoItem(int index) {
+    setState(() {
+      _todos.removeAt(index);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-        appBar: AppBar(title: Text('SingleChildScrollView'),
-          backgroundColor: Colors.blueGrey,
-
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('To-Do App'),
         ),
-        body:SingleChildScrollView(
-            child:    SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child:   Column(
-                children: [
-                  Row(
-                    children: [
-                      Column(
-                        children: [
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                            ],
-                          ),
-                          Row(
-                            children: [
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-                                  Text('this ia 1'),
-
-                                ],
-                              ),
-                            ],
-                          ),
-
-                        ],
-                      ),
-
-
-                    ],
-                  )
-                ],
+        body: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: TextField(
+                onSubmitted: _addTodoItem,
+                decoration: InputDecoration(
+                  labelText: 'Enter a new task',
+                  border: OutlineInputBorder(),
+                ),
               ),
-            )
-
-
-
-
-
-        )
-
-
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: _todos.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    title: Text(_todos[index]),
+                    trailing: IconButton(
+                      icon: Icon(Icons.delete, color: Colors.red),
+                      onPressed: () => _removeTodoItem(index),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
