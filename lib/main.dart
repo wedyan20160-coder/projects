@@ -1,105 +1,101 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MyLike());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyLike extends StatelessWidget {
+  const MyLike({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'السبحة الالكترونية',
+      title: 'Like Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: MyHomePage(title: 'السبحة الالكترونية'),
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const PostsScreen(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class LikeButton extends StatefulWidget {
+  final bool initialIsLiked;
 
-  final String title;
+  const LikeButton({
+    super.key,
+    this.initialIsLiked = false,
+  });
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<LikeButton> createState() => _LikeButtonState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int subhanAllah = 0;
-  int alhamdulillah = 0;
-  int allahuAkbar = 0;
+class _LikeButtonState extends State<LikeButton> {
+  late bool _isLiked;
 
-  void resetAll() {
+  @override
+  void initState() {
+    super.initState();
+    _isLiked = widget.initialIsLiked;
+  }
+
+  void _toggleLike() {
     setState(() {
-      subhanAllah = 0;
-      alhamdulillah = 0;
-      allahuAkbar = 0;
+      _isLiked = !_isLiked;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: resetAll,
-          ),
-        ],
+    return IconButton(
+      icon: Icon(
+        _isLiked ? Icons.favorite : Icons.favorite_border,
+        color: _isLiked ? Colors.red : Colors.grey,
+        size: 24,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            buildTasbeeh('سبحان الله', subhanAllah, () {
-              setState(() {
-                subhanAllah++;
-              });
-            }),
-            const SizedBox(height: 20),
-            buildTasbeeh('الحمد لله', alhamdulillah, () {
-              setState(() {
-                alhamdulillah++;
-              });
-            }),
-            const SizedBox(height: 20),
-            buildTasbeeh('الله أكبر', allahuAkbar, () {
-              setState(() {
-                allahuAkbar++;
-              });
-            }),
-          ],
-        ),
+      onPressed: _toggleLike,
+    );
+  }
+}
+
+class PostsScreen extends StatelessWidget {
+  const PostsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Posts')),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: const [
+          PostItem(title: 'نص المنشور الأول'),
+          PostItem(title: 'نص المنشور الثاني', isLiked: true),
+          PostItem(title: 'نص المنشور الثالث'),
+          PostItem(title: 'نص المنشور الرابع'),
+        ],
       ),
     );
   }
+}
 
-  Widget buildTasbeeh(String text, int count, VoidCallback onPressed) {
-    return Column(
-      children: [
-        Text(
-          text,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          '$count',
-          style: const TextStyle(fontSize: 24, color: Colors.blue),
-        ),
-        const SizedBox(height: 8),
-        ElevatedButton(
-          onPressed: onPressed,
-          child: const Text('اضغط'),
-        ),
-      ],
+class PostItem extends StatelessWidget {
+  final String title;
+  final bool isLiked;
+
+  const PostItem({
+    super.key,
+    required this.title,
+    this.isLiked = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: ListTile(
+        title: Text(title),
+        trailing: LikeButton(initialIsLiked: isLiked),
+      ),
     );
   }
 }
