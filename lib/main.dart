@@ -1,51 +1,575 @@
+
 import 'package:flutter/material.dart';
-
 void main() {
-  runApp(MyList());
-}
-
-class MyList extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  runApp(
+    MaterialApp(
+      home: const SingleChild(),
       debugShowCheckedModeBanner: false,
-      home: ListExample(),
-    );
-  }
+    ),
+  );
 }
-class ListExample extends StatelessWidget {
-  final List<Map<String, dynamic>> items = [
-    {
-      "title": "item 1", "subtitle": "subtitle1", "icon": Icons.home, },
-    {
-      "title": "item 2", "subtitle": "subtitle2", "icon": Icons.star,},
-    {
-      "title": "item 3", "subtitle": "subtitle3", "icon": Icons.settings, },
-
-  ];
+class SingleChild extends StatelessWidget {
+  const SingleChild({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("My List"),
-        backgroundColor: Colors.green,
-      ),
+    return  Scaffold(
+        appBar: AppBar(title: Text('SingleChildScrollView'),
+          backgroundColor: Colors.blueGrey,
 
-      body: ListView.builder(
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          return ListTile(
-            leading: Icon(items[index]["icon"], size: 30),
-            title: Text(items[index]["title"]),
-            subtitle: Text(items[index]["subtitle"]),
+        ),
+        body:SingleChildScrollView(
+            child:    SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child:   Column(
+                children: [
+                  Row(
+                    children: [
+                      Column(
+                        children: [
+                          Row(
+                            children: [
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
 
-            onTap: () {
-              print(items[index]['title']);
-            },
-          );
-        },
-      ),
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+                                  Text('this ia 1'),
+
+                                ],
+                              ),
+                            ],
+                          ),
+
+                        ],
+                      ),
+
+
+                    ],
+                  )
+                ],
+              ),
+            )
+
+
+
+
+
+        )
+
+
     );
   }
 }
