@@ -1,137 +1,255 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:path_provider/path_provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyFile());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
+class MyFile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'الإعدادات',
-      home: SettingsPage(),
+      home: SignInPage(),
     );
   }
 }
 
-class SettingsPage extends StatefulWidget {
-  @override
-  _SettingsPageState createState() => _SettingsPageState();
+Future<File> _getFile() async {
+  final dir = await getApplicationSupportDirectory();
+  return File('${dir.path}/sign_file.txt');
 }
 
-class _SettingsPageState extends State<SettingsPage> {
-  late TextEditingController _usernameController;
-  bool _darkModeEnabled = false;
+Future<void> save(String username, String password, String department) async {
+  final file = await _getFile();
 
+  String line =
+      "username_$username, password_$password, department_$department\n";
+
+  await file.writeAsString(line, mode: FileMode.append);
+}
+
+Future<bool> checkValue(String username, String password) async {
+  final file = await _getFile();
+
+  if (!file.existsSync()) return false;
+
+  List<String> lines = await file.readAsLines();
+
+  for (var line in lines) {
+    if (line.contains("username_$username") && line.contains("password_$password")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+class SignInPage extends StatefulWidget {
   @override
-  void initState() {
-    super.initState();
-    _usernameController = TextEditingController();
-    _loadSettings();
-  }
+  _SignInPageState createState() => _SignInPageState();
+}
 
-  @override
-  void dispose() {
-    _usernameController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _loadSettings() async {
-    final prefs = await SharedPreferences.getInstance();
-    final username = prefs.getString('username') ?? '';
-    final darkMode = prefs.getBool('darkMode') ?? false;
-
-    setState(() {
-      _usernameController.text = username;
-      _darkModeEnabled = darkMode;
-    });
-
-    print(' تم تحميل الإعدادات من الذاكرة:');
-    print('   الاسم: "$username"');
-    print('   الوضع الداكن: $darkMode');
-  }
-
-  Future<void> _saveSettings() async {
-    final username = _usernameController.text.trim();
-    final darkMode = _darkModeEnabled;
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('username', username);
-    await prefs.setBool('darkMode', darkMode);
-
-    print(' تم حفظ الإعدادات:');
-    print('   الاسم: "$username"');
-    print('   الوضع الداكن: $darkMode');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم حفظ الإعدادات!')),
-    );
-  }
-
-  Future<void> _clearSettings() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('username');
-    await prefs.remove('darkMode');
-
-    setState(() {
-      _usernameController.clear();
-      _darkModeEnabled = false;
-    });
-
-    print(' تم مسح الإعدادات من الذاكرة.');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('تم مسح الإعدادات!')),
-    );
-  }
+class _SignInPageState extends State<SignInPage> {
+  TextEditingController username = TextEditingController();
+  TextEditingController password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('الإعدادات')),
+      appBar: AppBar(title: Text("Sign In")),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextField(
-              controller: _usernameController,
-              decoration: const InputDecoration(
-                labelText: 'اسم المستخدم',
-                border: OutlineInputBorder(),
-              ),
+              controller: username,
+              decoration: InputDecoration(labelText: "Username"),
             ),
-            const SizedBox(height: 20),
-            SwitchListTile(
-              title: const Text('الوضع الداكن'),
-              value: _darkModeEnabled,
-              onChanged: (bool value) {
-                setState(() {
-                  _darkModeEnabled = value;
-                });
+            TextField(
+              controller: password,
+              obscureText: true,
+              decoration: InputDecoration(labelText: "Password"),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              child: Text("Login"),
+              onPressed: () async {
+                bool ok = await checkValue(username.text, password.text);
+
+                if (ok) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => HomePage(username.text),
+                    ),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Invalid username or password")),
+                  );
+                }
               },
             ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                ElevatedButton(
-                  onPressed: _saveSettings,
-                  child: const Text('حفظ الإعدادات'),
-                ),
-                const SizedBox(width: 20),
-                ElevatedButton(
-                  onPressed: _clearSettings,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                    foregroundColor: Colors.white,
-                  ),
-                  child: const Text('مسح الإعدادات'),
-                ),
-              ],
+            TextButton(
+              child: Text("Create new account"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => SignUpPage()),
+                );
+              },
+            ),
+            TextButton(
+              child: Text("Reset Password"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ResetPasswordPage()),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SignUpPage extends StatefulWidget {
+  @override
+  _SignUpPageState createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
+  TextEditingController username = TextEditingController();
+  TextEditingController password = TextEditingController();
+  TextEditingController department = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Sign Up")),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(
+              controller: username,
+              decoration: InputDecoration(labelText: "Username"),
+            ),
+            TextField(
+              controller: password,
+              decoration: InputDecoration(labelText: "Password"),
+            ),
+            TextField(
+              controller: department,
+              decoration: InputDecoration(labelText: "Department"),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              child: Text("Save"),
+              onPressed: () async {
+                await save(
+                  username.text,
+                  password.text,
+                  department.text,
+                );
+
+                Navigator.pop(context);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Account created successfully!")),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final String username;
+  HomePage(this.username);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Home")),
+      body: Center(
+        child: Text(
+          "Welcome, $username!",
+          style: TextStyle(fontSize: 24),
+        ),
+      ),
+    );
+  }
+}
+
+class ResetPasswordPage extends StatefulWidget {
+  @override
+  _ResetPasswordPageState createState() => _ResetPasswordPageState();
+}
+
+class _ResetPasswordPageState extends State<ResetPasswordPage> {
+  TextEditingController username = TextEditingController();
+  TextEditingController oldPassword = TextEditingController();
+  TextEditingController newPassword = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Reset Password")),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            TextField(
+              controller: username,
+              decoration: InputDecoration(labelText: "Username"),
+            ),
+            TextField(
+              controller: oldPassword,
+              decoration: InputDecoration(labelText: "Old Password"),
+            ),
+            TextField(
+              controller: newPassword,
+              decoration: InputDecoration(labelText: "New Password"),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              child: Text("Update"),
+              onPressed: () async {
+                bool ok = await checkValue(username.text, oldPassword.text);
+
+                if (!ok) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Incorrect old password")),
+                  );
+                  return;
+                }
+
+                final file = await _getFile();
+                List<String> lines = await file.readAsLines();
+
+                file.writeAsStringSync("");
+
+                for (var line in lines) {
+                  if (line.contains("username_${username.text}")) {
+                    await save(username.text, newPassword.text, "updated");
+                  } else {
+                    await file.writeAsString("$line\n", mode: FileMode.append);
+                  }
+                }
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Password updated!")),
+                );
+
+                Navigator.pop(context);
+              },
             ),
           ],
         ),
